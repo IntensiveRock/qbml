@@ -15,8 +15,8 @@ class RedfieldSummary:
     rdms: np.array
     nmspds: list
     mspds: list
-    Rmnij: np.array
-    Rmij: np.array
+    Rmn: np.array
+    Rm: np.array
     times: np.array
     freqs: np.array
     qfreq: float

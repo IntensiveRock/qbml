@@ -82,9 +82,9 @@ def main(cfg: DictConfig):
             train_loss = model.train_loop(train_loader, loss_fn, optimizer)
             val_loss = model.val_loop(validation_loader, loss_fn)
             scheduler.step(val_loss)
-            run.log({"training loss" : train_loss})
-            run.log({"validation loss" : val_loss})
-            run.log({"learning rate" : scheduler.get_last_lr()})
+            run.log({"training loss" : train_loss, "validation loss" : val_loss, "learning rate" : scheduler.get_last_lr()[0]})
+            # run.log({"validation loss" : val_loss})
+            # run.log({"learning rate" : scheduler.get_last_lr()[0]})
             if (epoch + 1) % cfg.checkpoint_frq == 0:
                 torch.save({
                     'epoch': epoch,

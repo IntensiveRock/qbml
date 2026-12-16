@@ -29,8 +29,8 @@ def simulation(
     spd_class = getattr(SPD, spd_type)
     which_bath = {0 : "x", 1 : "z"}
     if rand_spd:
-        nmSPECDEN = [spd_class.rand(spd_params.nmarkovian[which_bath[i]], HBAR, qubit_frequency, BETA) for i in range(N_BATHS)]
-        mSPECDEN = [spd_class.rand(spd_params.markovian[which_bath[i]], HBAR, qubit_frequency, BETA) for i in range(N_BATHS)]
+        nmSPECDEN = [spd_class.rand(spd_params.nmarkovian[which_bath[i]], qubit_frequency, BETA) for i in range(N_BATHS)]
+        mSPECDEN = [spd_class.rand(spd_params.markovian[which_bath[i]], qubit_frequency, BETA) for i in range(N_BATHS)]
 
     # Run dynamics.
     HAMI = Hami(SYS_HAMI, 0, SB_HAMI, nmSPECDEN, TIMES[1])

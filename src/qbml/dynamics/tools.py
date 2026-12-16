@@ -24,7 +24,6 @@ def redfield_to_hdf5(summary : RedfieldSummary, fname : str):
     Save a trajectory as a .hdf5 file.
     """
     redsum_dict = vars(summary)
-    print(redsum_dict)
     with h5py.File(f"{fname}.hdf5", "w") as f:
         for key in redsum_dict.keys():
             if key == "nm_spds" or key == "m_spds":
@@ -33,7 +32,6 @@ def redfield_to_hdf5(summary : RedfieldSummary, fname : str):
                 pass
             else:
                 f[key] = redsum_dict[key]
-            print(f"Successfully added: {key}")
 
 
 def resize_redfield_tensor(rft : np.array):

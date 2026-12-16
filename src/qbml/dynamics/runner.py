@@ -76,7 +76,7 @@ def main(cfg: DictConfig):
     TIMES = times * qubit_frequency / HBAR
     FREQS = np.arange(cfg.simulation_parameters.ω_min,
                       cfg.simulation_parameters.ω_max,
-                      cfg.simulation_parameters.dω) * HBAR / qubit_frequency
+                      cfg.simulation_parameters.dω)
 
     # Initialize the data storage for simulations.
     tomography = np.zeros((cfg.simulation_parameters.num_sims,
@@ -90,7 +90,7 @@ def main(cfg: DictConfig):
     # Run the simulations.
     for sim in tqdm(range(cfg.simulation_parameters.num_sims)):
         tomo, spds, R_ij = simulation(
-            cfg.specden.params,
+            cfg.specden,
             β,
             BETA,
             HBAR,

@@ -83,7 +83,7 @@ def main(cfg: DictConfig):
     # Run the simulations.
     for sim in range(cfg.simulation_parameters.num_sims):
         tomo, spds, R_ij = simulation(
-            cfg.specden.params,
+            cfg.specden,
             β,
             BETA,
             HBAR,
@@ -97,23 +97,39 @@ def main(cfg: DictConfig):
         # for i, spd in enumerate(spds):
         #     spectral_densities[sim, :, i] += spd(FREQS)
         tomography[sim] += np.real(tomo)
-        pred_fig = plt.figure(layout="constrained")
+        pred_fig = plt.figure(layout="constrained", dpi=300, figsize=(4,8))
+        colors = {
+            'l0' : '#1b3022',
+            'l0a' : '#2a443c',
+            #'l0' : '#615f8c',
+            'l1' : "#61988E",
+            'l1a' : '#7261a3',
+            'l2' : '#a67db8',
+            'l2a' : '#ae89be',
+            'slate grey' : '#395756',
+            'paynes grey' : '#4f5d75'
+}
 
         gs = pred_fig.add_gridspec(nrows=2, ncols=2)
         dyn_ax = pred_fig.add_subplot(gs[0, :])
         j_x_ax = pred_fig.add_subplot(gs[1, 0])
         j_z_ax = pred_fig.add_subplot(gs[1, 1])
-        lw = 0.5
-        dyn_ax.plot(TIMES, tomo.real)
-        dyn_ax.set_xlabel(r"Time [$\omega_q^{-1}$]")
-        j_x_ax.plot(FREQS/qubit_frequency, spds[0](FREQS/qubit_frequency), lw=lw)
-        j_z_ax.plot(FREQS/qubit_frequency, spds[1](FREQS/qubit_frequency), lw=lw)
+        lw = 1.
+        dyn_ax.plot(TIMES, tomo[:,0].real, lw=lw, color=colors['l0'], label=r"$\langle\sigma_x(t)\rangle$")
+        dyn_ax.plot(TIMES, tomo[:,1].real, lw=lw, color=colors['l1'], label=r"$\langle\sigma_y(t)\rangle$")
+        dyn_ax.plot(TIMES, tomo[:,2].real, lw=lw, color=colors['l2'], label=r"$\langle\sigma_z(t)\rangle$")
+        # dyn_ax.set_xlabel(r"Time [$\omega_q^{-1}$]")
+        j_x_ax.plot(FREQS, spds[0](FREQS), lw=lw, color="teal")
+        j_z_ax.plot(FREQS, spds[1](FREQS), lw=lw, color="purple")
         j_x_ax.set_xlabel(r"Frequency [$\omega_q$]")
         j_z_ax.set_xlabel(r"Frequency [$\omega_q$]")
         j_x_ax.set_ylabel(r"$J_x$")
         j_z_ax.set_ylabel(r"$J_z$")
+        dyn_ax.set_xlabel(r"Time [$\omega_q^{-1}$]")
         j_x_ax.set_ylim(bottom=0)
         j_z_ax.set_ylim(bottom=0)
+        dyn_ax.legend(loc="upper right", ncol=1, fontsize=14)
+        pred_fig.savefig("ray_presentation.png", transparent=True)
         plt.show()
         fig = plt.figure(layout='constrained')
         figgs = fig.add_gridspec(nrows=4, ncols=4)

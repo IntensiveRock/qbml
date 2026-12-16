@@ -19,15 +19,15 @@ def simulation(
         ρ_0: np.array,
 
 ) -> np.array:
-    coupling_assignment_keys = [key for key in spd_params.keys()]
+    coupling_assignment_keys = [key for key in spd_params.params.keys()]
     SPECDEN = []
     for coupling in coupling_assignment_keys:
-        coupling_params = spd_params[coupling]
-        types = [key for key in coupling_params.types.keys()]
+        coupling_params = spd_params.params[coupling]
+        types = spd_params.types
         ntypes = len(types)
-        if len(types) == 1:
+        if ntypes == 1:
             spd_class = getattr(SPD, types[0])
-            SPECDEN.append(spd_class.rand(coupling_params.types[types[0]], qubit_frequency, BETA))
+            SPECDEN.append(spd_class.rand(coupling_params, qubit_frequency, BETA))
         else:
             # Random split the number of peaks
             n_peaks_per_type = np.zeros((ntypes), dtype=int)

@@ -60,7 +60,7 @@ class Committee:
              models[0].pred_len,
              2)
         )
-        sum_preds = torch.zeros((len(dataloader)*batch_size, 400, 2))
+        sum_preds = torch.zeros((len(dataloader)*batch_size, self.pred_len, 2))
         for batch, (src, tgt) in tqdm(enumerate(dataloader)):
             for m_idx, enc in enumerate(models):
                 enc.device = self.device

@@ -2,6 +2,7 @@ import logging
 from omegaconf import DictConfig, OmegaConf
 import numpy as np
 from tqdm import tqdm
+from tqdm.contrib import itertools
 
 import qbml.nonmarkov.estimaterft as qbmlmnm
 
@@ -66,8 +67,9 @@ def generate_guess_rfts(x_range, z_range, cfgpth : DictConfig):
     # x_params = np.arange(x_range[0],x_range[1],x_range[2])
     # z_params = np.arange(z_range[0],z_range[1],z_range[2])
     varying_rotations = []
-    for x in tqdm(x_range):
-        for z in tqdm(z_range):
+    # for x in tqdm(x_range):
+    #     for z in tqdm(z_range):
+    for x, z in itertools.product(x_range, z_range):
             rotations, spds, rft = qbmlmnm.generate_guess_rft(
                 sys_hami=SYS_HAMI,
                 sb_hami=SB_HAMI,

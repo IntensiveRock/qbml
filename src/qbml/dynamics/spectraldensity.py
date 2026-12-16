@@ -41,7 +41,7 @@ class SpecDen:
         Compute the constant that scales spectral density to specified reorganization energy.
         """
         self.scaling_constant = 1
-        omegas = np.linspace(0, self.omega_infinity, 100000)
+        omegas = np.linspace(0, self.omega_infinity, 10000)
         omegas = omegas[1:]
         j_w = self(omegas)
         reorg = (1 / np.pi) * np.trapezoid(j_w / omegas, omegas)

@@ -1,25 +1,56 @@
 # define the configs as dictionaries that can be exported.
 
 setgen_cfg = {
-    "seed": 12345,
-    "symbol": "a",
-    "runs": 1,
-    "beta": 1,
-    "save": False,
+    "title" : "please change",
+    "units" :
+    {
+        "time" : "dimensionless",
+        "energy" : "dimensionless",
+        "frequency" : "dimensionless",
+        "k" : "dimensionless",
+        "hbar" : "dimensionless",
+        "speed_of_light" : "dimensionless",
+    },
+    "simulation_parameters" :
+    {
+        "seed" : 12345,
+        "num_sims" : 1,
+        "temperature" : 0.4,
+        "t_min" : 0.,
+        "t_max" : 10.,
+        "dt" : 0.01,
+        "ω_min" : 0.,
+        "ω_max" : 15.,
+        "initial_condition" : [0.5, 0.5, 0.5, 0.5],
+    },
     "system": {
-        "hbar": 1,
-        "epsilon": "&eps 1",
-        "delta": "&delta 1",
-        "mineps": "&mineps -1",
-        "hami": "[[*eps, *delta], [*delta, *mineps]]",
+        "epsilon_frequency": 5.0,
+        "delta": 1.0,
     },
-    "sb": {"hami": [[[0, 1], [1, 0]], [[1, 0], [0, -1]]]},
-    "specden": {
-        "type": ["three_peak_lorentzian"],
-        "params": {"insert": "parameter for chosen spectral density."},
+    "coupling": {"sb_operators": [[[0, 1], [1, 0]], [[1, 0], [0, -1]]]},
+    "specden":
+    {
+        "types": ["Lorentzians"],
+        "params":
+        {
+            "x" :
+            {
+                "centers" : [1., 3.],
+                "heights" : [0.5, 2.5],
+                "widths" : [0.1,  0.3],
+                "scale" : [True, [0.001, 0.007]],
+                "n_peaks" : 3,
+            },
+            "z" :
+            {
+                "centers" : [1., 3.],
+                "heights" : [0.5, 2.5],
+                "widths" : [0.1,  0.3],
+                "scale" : [True, [0.01, 0.1]],
+                "n_peaks" : 3,
+            },
+        },
     },
-    "times": {"start": 0, "stop": 5, "dt": 0.01},
-    "initial_condition": [0.5, 0.5, 0.5, 0.5],
 }
 
 nn_cfg = {

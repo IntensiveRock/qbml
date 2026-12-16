@@ -45,7 +45,7 @@ class RedfieldBCF(BathCorrelationFunction):
     def _calc_bcf(self, time : np.array) -> np.array:
         bcf = np.zeros((len(time)), dtype=complex)
         j_w = self.jw
-        freqs = np.linspace(0., j_w.omega_infinity*20, 10000)
+        freqs = np.linspace(0., j_w.omega_infinity*10, 10000)
         freqs = freqs[1:]
         calc_j_w = j_w(freqs)
         for t_index, t in enumerate(time):

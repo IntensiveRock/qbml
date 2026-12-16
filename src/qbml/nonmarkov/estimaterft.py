@@ -69,7 +69,7 @@ def generate_guess_rft(
     Generate a set of guess Markovian Redfield tensors given reorganization energies.
     """
     SPECDEN = [Lorentzians(
-        centers=[100.], # in units of qfreq
+        centers=[150.], # in units of qfreq
         heights=[1.], # doesn't matter, gets rescaled
         widths=[10.], # May matter
         beta=beta, # Needs to be the dimensionless one
